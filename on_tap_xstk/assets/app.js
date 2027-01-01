@@ -43,9 +43,10 @@
     });
   }
   function prefix() { return DEPTH ? "../" : ""; }
+  function pdfPrefix() { return DEPTH ? "../../" : "../"; }
   function fileUrl(file, page) {
     var f = FILES[file] || file;
-    return prefix() + f + (page ? "#page=" + page : "");
+    return pdfPrefix() + f + (page ? "#page=" + page : "");
   }
   function rootLink(path) { return prefix() + path; }
   function fileLink(file, page, label, extra) {
