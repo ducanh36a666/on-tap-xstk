@@ -353,17 +353,30 @@ table.tbl.compact th, table.tbl.compact td { padding: .3rem .5rem; font-size: .8
 .katex { font-size: 1.06em; }
 
 /* ---------- Responsive ---------- */
+html, body { overflow-x: hidden; }
+.doc-list li { display: flex; flex-wrap: wrap; gap: .2rem .5rem; align-items: baseline; min-width: 0; }
+.doc-note { overflow-wrap: anywhere; }
+.week-meta { flex-wrap: wrap; }
 @media (max-width: 680px) {
-  body { font-size: 15.5px; }
-  h1 { font-size: 1.45rem; }
-  h2 { font-size: 1.22rem; }
-  .container { padding: 0 14px; }
-  .header-inner { padding: .45rem 14px; }
+  body { font-size: 15px; }
+  h1 { font-size: 1.4rem; }
+  h2 { font-size: 1.2rem; }
+  .container { padding: 0 12px; }
+  .header-inner { padding: .45rem 12px; gap: .35rem .5rem; }
   .site-header { position: static; }
-  .site-nav { order: 3; flex: 1 1 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 2px; }
-  .brand { flex: 1 1 auto; }
+  .site-nav { order: 3; flex: 1 1 100%; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
+  .brand { flex: 1 1 auto; min-width: 0; font-size: 1rem; }
+  .header-tools { gap: .35rem; flex: 0 0 auto; }
+  .header-tools .btn { min-height: 34px; padding: .25rem .5rem; font-size: .78rem; white-space: nowrap; }
+  .d-pick { font-size: .8rem; gap: .2rem; }
+  .d-pick select { min-height: 32px; padding: .15rem .25rem; }
+  .week-meta { gap: .4rem .6rem; padding: .55rem .65rem; }
+  .week-toolbar { padding: .5rem; gap: .35rem; }
+  .week-toolbar .btn.small { font-size: .78rem; padding: .25rem .55rem; min-height: 34px; }
+  .jump-pills { gap: .28rem; }
+  .jump-pill { font-size: .76rem; padding: .2rem .48rem; }
   .filter-bar { grid-template-columns: 1fr; }
-  .problem { padding: .8rem .75rem .7rem; }
+  .problem { padding: .8rem .72rem .7rem; }
   .problem-head .done-toggle { margin-left: 0; }
   .day-head { gap: .6rem; }
   .day-num { width: 38px; height: 38px; font-size: 1rem; }
