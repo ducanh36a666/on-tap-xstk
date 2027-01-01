@@ -295,13 +295,24 @@
     var mauPct = st.totalMau ? Math.round(st.doneMau / st.totalMau * 100) : 0;
     var extraPct = st.totalExtra ? Math.round(st.doneExtra / st.totalExtra * 100) : 0;
 
+    var nextWeek = 1;
+    for (var wi = 1; wi <= 15; wi++) {
+      if (!state.weekDone[wi]) { nextWeek = wi; break; }
+    }
+    var resumeLabel = (st.doneMau === 0 && rs.done === 0) ? "Bắt đầu Tuần 1 →" : "Tiếp tục Tuần " + nextWeek + " →";
+
     var html = "";
 
     html += '<section class="hero">' +
       '<p class="eyebrow">UET.MAT1052 · Xác suất Thống kê · HK I 2026–2027</p>' +
       "<h1>Ôn tập cuối kỳ — không máy tính</h1>" +
-      '<p class="lead">Lộ trình 7 ngày cường độ cao, 47 bài mẫu (đủ 5 ý a–e) + bài luyện thêm theo bẫy, ' +
+      '<p class="lead">Lộ trình 7 ngày cường độ cao, 47 bài mẫu (đủ 5 ý a–e) + 25 bài luyện thêm theo bẫy, ' +
       "từ điển thuật ngữ, sổ tay công thức & Python, và ma trận 5 đề mẫu GK2 — tất cả chạy offline.</p>" +
+      '<div class="hero-cta no-print">' +
+        '<a class="btn primary" href="' + rootLink("pages/week" + pad2(nextWeek) + ".html") + '">' + resumeLabel + "</a>" +
+        '<a class="btn" href="#lo-trinh">Xem lộ trình 7 ngày</a>' +
+        '<a class="btn" href="' + rootLink("cheatsheet.html") + '">Sổ tay &amp; Python</a>' +
+      "</div>" +
       "</section>";
 
     html += '<div class="callout warn"><p><b>Đặc thù đề thi:</b> không dùng máy tính bỏ túi — giữ kết quả dạng phân số, tổ hợp, căn thức, $e$, $\\ln$, $\\Phi(z)$; ' +
@@ -332,7 +343,7 @@
 
     /* Công cụ */
     html += '<section><h2>Công cụ tra cứu</h2><div class="grid-3">' +
-      '<a class="card" href="' + rootLink("glossary.html") + '"><h3>Thuật ngữ Anh–Việt</h3><p class="small muted">~120+ mục: khái niệm, ký hiệu, bẫy lý thuyết, thuật ngữ Python. Tìm kiếm không dấu, lọc theo tuần.</p></a>' +
+      '<a class="card" href="' + rootLink("glossary.html") + '"><h3>Thuật ngữ Anh–Việt</h3><p class="small muted">84 mục: khái niệm, ký hiệu, bẫy lý thuyết, thuật ngữ Python. Tìm kiếm không dấu, lọc theo tuần.</p></a>' +
       '<a class="card" href="' + rootLink("cheatsheet.html") + '"><h3>Sổ tay công thức & Python</h3><p class="small muted">Công thức, 7 phân phối, bảng kiểm định, nhân quả, hồi quy, logistic, mẹo tính tay. Có bản in A4.</p></a>' +
       '<a class="card" href="' + rootLink("gk2-index.html") + '"><h3>Ma trận 5 đề mẫu GK2</h3><p class="small muted">Đề 901–905: 20 câu TN + 3 bài tự luận, gắn nhãn tuần, link mở thẳng PDF, chiến thuật Ngày 6–7.</p></a>' +
       "</div></section>";
@@ -493,6 +504,21 @@
       '<label class="inline-check"><input type="checkbox" data-action="week-done" data-week="' + WEEK + '"' + (weekDone ? " checked" : "") + "> Đã ôn xong tuần</label>" +
       "</div>";
 
+    /* Thanh thao tác nhanh + nhảy tới từng bài */
+    var jumpLinks = [];
+    if (w.summary && w.summary.length) jumpLinks.push('<a class="jump-pill" href="#tom-tat">Tóm tắt</a>');
+    (w.samples || []).forEach(function (p, i) {
+      jumpLinks.push('<a class="jump-pill" href="#' + p.id + '">Mẫu ' + WEEK + '.' + (i + 1) + '</a>');
+    });
+    if (w.extras && w.extras.length) jumpLinks.push('<a class="jump-pill" href="#luyen-them">Luyện thêm (' + w.extras.length + ')</a>');
+
+    html += '<div class="week-toolbar no-print">' +
+      '<button type="button" class="btn small" data-action="sol-all-show">Mở tất cả lời giải</button>' +
+      '<button type="button" class="btn small" data-action="sol-all-hide">Ẩn tất cả lời giải</button>' +
+      '<button type="button" class="btn small" data-action="mc-reset-week">Làm lại trắc nghiệm tuần</button>' +
+      (jumpLinks.length ? '<div class="jump-pills" style="flex:1 1 100%">' + jumpLinks.join("") + '</div>' : '') +
+      "</div>";
+
     /* Bản đồ tài liệu */
     if (w.docs && w.docs.length) {
       html += '<section><h2>Bản đồ tài liệu</h2><ul class="doc-list">' +
@@ -505,7 +531,7 @@
 
     /* Tóm tắt cốt lõi */
     if (w.summary && w.summary.length) {
-      html += '<section><h2>Tóm tắt cốt lõi</h2><div class="summary-grid">' +
+      html += '<section id="tom-tat"><h2>Tóm tắt cốt lõi</h2><div class="summary-grid">' +
         w.summary.map(function (s) { return '<div class="summary-item"><h4>' + s.h + "</h4>" + s.body + "</div>"; }).join("") +
         "</div></section>";
     }
@@ -736,7 +762,7 @@
       fillSyncOut();
       var out = document.getElementById("sync-out");
       if (!out) return;
-      var done = function () { setSyncStatus("Đã sao chép mã tiến độ vào bộ nhớ tạm.", "ok"); };
+      var done = function () { setSyncStatus("Đã sao chép mã tiến độ vào bộ nhớ tạm.", "ok"); showToast("Đã sao chép mã tiến độ"); };
       var fail = function () { out.select(); setSyncStatus("Không tự sao chép được — mã đã được chọn sẵn, hãy nhấn Ctrl+C.", "bad"); };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(out.value).then(done, fail);
@@ -748,6 +774,38 @@
       var inp = document.getElementById("sync-in");
       var res = applyImportedState(inp ? inp.value : "");
       setSyncStatus(res.msg, res.ok ? "ok" : "bad");
+      if (res.ok) showToast("Đã khôi phục tiến độ thành công");
+      return;
+    }
+
+    if (act === "sol-all-show") {
+      $all(".solution").forEach(function (s) { s.hidden = false; });
+      $all('[data-action="sol"]').forEach(function (b) { b.setAttribute("aria-expanded", "true"); b.textContent = "Ẩn lời giải"; });
+      showToast("Đã mở tất cả lời giải tuần " + WEEK);
+      return;
+    }
+
+    if (act === "sol-all-hide") {
+      $all(".solution").forEach(function (s) { s.hidden = true; });
+      $all('[data-action="sol"]').forEach(function (b) { b.setAttribute("aria-expanded", "false"); b.textContent = "Xem lời giải"; });
+      showToast("Đã ẩn tất cả lời giải");
+      return;
+    }
+
+    if (act === "mc-reset-week") {
+      var wk = getWeek(WEEK);
+      if (!wk) return;
+      [].concat(wk.samples || [], wk.extras || []).forEach(function (p) {
+        (p.parts || []).forEach(function (pt) { delete state.mc[partKey(p, pt)]; });
+      });
+      saveState();
+      renderWeek();
+      showToast("Đã đặt lại trắc nghiệm Tuần " + WEEK);
+      return;
+    }
+
+    if (act === "to-top") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
 
@@ -815,6 +873,7 @@
       Object.keys(DYN_KEYS).forEach(function (k) { delete state.mc[k]; });
       saveState();
       if (PAGE === "week") renderWeek();
+      showToast("Đã cập nhật theo d = " + nd);
       return;
     }
     if (act === "check") {
@@ -858,22 +917,62 @@
   });
 
   /* ============================================================
-     KHỞI CHẠY
+     KHỞI CHẠY & TIỆN ÍCH NỔI (Toast + Lên đầu trang)
      ============================================================ */
+  var _toastTimer = null;
+  function showToast(msg) {
+    var t = document.getElementById("app-toast");
+    if (!t || !msg) return;
+    t.textContent = msg;
+    t.hidden = false;
+    if (_toastTimer) clearTimeout(_toastTimer);
+    _toastTimer = setTimeout(function () { t.hidden = true; }, 2200);
+  }
+  function initFloatingUi() {
+    if (!document.body || typeof document.createElement !== "function") return;
+    var toast = document.createElement("div");
+    toast.id = "app-toast";
+    toast.className = "toast no-print";
+    toast.hidden = true;
+    toast.setAttribute("role", "status");
+    document.body.appendChild(toast);
+
+    var topBtn = document.createElement("button");
+    topBtn.type = "button";
+    topBtn.className = "to-top no-print";
+    topBtn.setAttribute("data-action", "to-top");
+    topBtn.setAttribute("aria-label", "Lên đầu trang");
+    topBtn.textContent = "↑";
+    topBtn.hidden = true;
+    document.body.appendChild(topBtn);
+
+    window.addEventListener("scroll", function () {
+      topBtn.hidden = (window.scrollY || window.pageYOffset || 0) < 360;
+    }, { passive: true });
+  }
   function paintDSelect() {
     var ds = document.getElementById("d-select");
     if (ds) ds.value = String(state.d);
   }
 
-  renderHeader();
-  renderFooter();
-  paintDSelect();
-  if (PAGE === "home") renderHome();
-  else if (PAGE === "week") renderWeek();
-  else if (PAGE === "glossary") renderGlossary();
-  else if (PAGE === "gk2") renderGk2();
-  else if (PAGE === "cheatsheet") {
-    var main = document.getElementById("main");
-    if (main) renderMath(main);
+  try {
+    renderHeader();
+    renderFooter();
+    paintDSelect();
+    initFloatingUi();
+    if (PAGE === "home") renderHome();
+    else if (PAGE === "week") renderWeek();
+    else if (PAGE === "glossary") renderGlossary();
+    else if (PAGE === "gk2") renderGk2();
+    else if (PAGE === "cheatsheet") {
+      var main = document.getElementById("main");
+      if (main) renderMath(main);
+    }
+  } catch (err) {
+    var m = document.getElementById("main");
+    if (m) {
+      m.innerHTML = '<div class="callout bad"><p><b>Không thể hiển thị trang:</b> ' + esc(err && err.message ? err.message : err) +
+        '</p><p class="small">Hãy thử tải lại cứng (<code>Ctrl+F5</code> hoặc xóa cache trình duyệt).</p></div>';
+    }
   }
 })();

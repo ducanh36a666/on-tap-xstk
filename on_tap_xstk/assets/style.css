@@ -370,9 +370,47 @@ table.tbl.compact th, table.tbl.compact td { padding: .3rem .5rem; font-size: .8
   .week-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
 }
 
+/* ---------- Week toolbar & jump pills ---------- */
+.week-toolbar {
+  display: flex; flex-wrap: wrap; gap: .4rem; align-items: center;
+  margin: .75rem 0 1rem; padding: .55rem .7rem;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+}
+.jump-pills { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0 0; }
+.jump-pill {
+  display: inline-flex; align-items: center;
+  font-size: .8rem; font-weight: 500;
+  padding: .22rem .58rem; border-radius: 99px;
+  border: 1px solid var(--line-strong); background: #fff; color: var(--ink);
+  text-decoration: none;
+}
+.jump-pill:hover { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-ink); text-decoration: none; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; }
+
+/* ---------- Floating scroll-to-top & toast ---------- */
+.to-top {
+  position: fixed; right: 16px; bottom: 18px; z-index: 50;
+  width: 44px; height: 44px; border-radius: 99px;
+  border: 1px solid var(--line-strong); background: rgba(255,255,255,.96);
+  color: var(--accent-ink); font-size: 1.15rem; font-weight: 700;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, .12);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: opacity .18s ease, transform .18s ease;
+}
+.to-top[hidden] { display: none; }
+.to-top:hover { background: var(--accent-soft); border-color: var(--accent); }
+.toast {
+  position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 60;
+  background: #111827; color: #fff; font-size: .88rem;
+  padding: .5rem .95rem; border-radius: 99px;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, .22);
+  pointer-events: none; max-width: calc(100vw - 32px); text-align: center;
+}
+.toast[hidden] { display: none; }
+
 /* ---------- Print ---------- */
 @media print {
-  .site-header, .site-footer, .no-print, .sync-panel, .week-nav, .btn, .part-actions, .mc-actions, .filter-bar { display: none !important; }
+  .site-header, .site-footer, .no-print, .sync-panel, .week-nav, .btn, .part-actions, .mc-actions, .filter-bar, .week-toolbar, .jump-pills, .to-top, .toast { display: none !important; }
   body { background: #fff; font-size: 11pt; }
   .container { max-width: none; padding: 0; }
   .card, .problem, .formula, .gloss-card { box-shadow: none; break-inside: avoid; }
