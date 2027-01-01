@@ -687,7 +687,7 @@
       if (mcq.length) {
         html += '<div class="table-wrap"><table class="tbl compact"><thead><tr><th>#</th><th>Tuần</th><th>Tóm tắt dạng câu hỏi (TN)</th></tr></thead><tbody>' +
           mcq.map(function (q, i) {
-            return "<tr><td>" + (q.n || (i + 1)) + '</td><td><span class="week-pill">T" + (q.week || "?") + "</span></td><td>" + q.topic + "</td></tr>";
+            return "<tr><td>" + (q.n || (i + 1)) + '</td><td><span class="week-pill">T' + (q.week || "?") + "</span></td><td>" + q.topic + "</td></tr>";
           }).join("") + "</tbody></table></div>";
       }
       if (essays.length) {
