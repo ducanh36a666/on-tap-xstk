@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sổ tay công thức, Tính tay &amp; Python — Ôn tập XSTK MAT1052</title>
+  <link rel="stylesheet" href="assets/katex/katex.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="cheatsheet" data-depth="0">
+  <a class="skip" href="#main">Bỏ qua tới nội dung chính</a>
+  <header class="site-header" id="site-header"></header>
+  <main class="container" id="main">
+    <header class="page-head">
+      <p class="eyebrow">Tài liệu in A4 · Mang đi ôn</p>
+      <h1>Sổ tay công thức, Mẹo tính tay &amp; Python</h1>
+      <p class="lead">Tóm gọn toàn bộ 15 tuần MAT1052 trên vài trang sạch sẽ. Tối ưu sẵn chế độ in PDF (<code>Ctrl+P</code>).</p>
+      <div class="btn-row no-print">
+        <button type="button" class="btn primary small" onclick="window.print()">In / Lưu PDF (A4)</button>
+        <a class="btn small" href="#phan-phoi">7 Phân phối</a>
+        <a class="btn small" href="#kiem-dinh">Kiểm định</a>
+        <a class="btn small" href="#nhan-qua">Nhân quả &amp; Hồi quy</a>
+        <a class="btn small" href="#tinh-tay">Tính tay</a>
+        <a class="btn small" href="#python">Python</a>
+      </div>
+    </header>
+
+    <section class="cs-section">
+      <h2>1. Thống kê mô tả &amp; Hồi quy OLS (Tuần 1–4)</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Vị trí, phân tán &amp; ngoại lai</h3>
+          <ul>
+            <li>Trung bình mẫu: $\bar{x} = \frac{1}{n}\sum_{i=1}^n x_i$</li>
+            <li>Phương sai mẫu: $s^2 = \frac{1}{n-1}\sum_{i=1}^n (x_i - \bar{x})^2 = \frac{\text{SSD}}{n-1}$</li>
+            <li>Tứ phân vị: $\text{IQR} = Q_3 - Q_1$</li>
+            <li>Rào ngoại lai: $[Q_1 - 1{,}5\,\text{IQR};\ Q_3 + 1{,}5\,\text{IQR}]$</li>
+            <li>Biến đổi $Y = aX + b$: $\bar{y} = a\bar{x}+b$, $s_Y = |a|\,s_X$, $\text{IQR}_Y = |a|\,\text{IQR}_X$.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Gộp hai nhóm (rất hay ra GK2)</h3>
+          <ul>
+            <li>Tổng cỡ mẫu: $n = n_1 + n_2$</li>
+            <li>Trung bình gộp: $\bar{x} = \frac{n_1\bar{x}_1 + n_2\bar{x}_2}{n}$</li>
+            <li>SSD gộp: $\text{SSD} = \text{SSD}_1 + \text{SSD}_2 + n_1(\bar{x}_1-\bar{x})^2 + n_2(\bar{x}_2-\bar{x})^2$</li>
+            <li>Phương sai gộp: $s^2 = \frac{\text{SSD}}{n-1}$ (với $\text{SSD}_i = (n_i-1)s_i^2$).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="card" style="margin-top:.8rem">
+        <h3>Tương quan Pearson &amp; Hồi quy tuyến tính đơn</h3>
+        <p>$r = \frac{\sum (x_i-\bar{x})(y_i-\bar{y})}{\sqrt{\sum (x_i-\bar{x})^2 \sum (y_i-\bar{y})^2}} \in [-1, 1]$. Đường OLS $\hat{y} = b_0 + b_1 x$ luôn đi qua $(\bar{x}, \bar{y})$:</p>
+        <p>$$b_1 = \frac{\sum (x_i-\bar{x})(y_i-\bar{y})}{\sum (x_i-\bar{x})^2} = r\frac{s_y}{s_x}, \qquad b_0 = \bar{y} - b_1\bar{x}, \qquad b_{x\mid y} = r\frac{s_x}{s_y} \neq \frac{1}{b_{y\mid x}}$$</p>
+        <p class="small muted">Phần dư $e_i = y_i - \hat{y}_i$ luôn thỏa $\sum e_i = 0$ và $\sum x_i e_i = 0$ (khi có hệ số chặn). Biến giả $D \in \{0,1\}$: nhóm có mọi $D=0$ là mức tham chiếu.</p>
+      </div>
+    </section>
+
+    <section class="cs-section" id="phan-phoi">
+      <h2>2. Xác suất &amp; 7 Phân phối cốt lõi (Tuần 5–7)</h2>
+      <div class="card" style="margin-bottom:.8rem">
+        <ul>
+          <li><b>Quy tắc cộng / nhân:</b> $P(A\cup B)=P(A)+P(B)-P(A\cap B)$; $P(A\cap B)=P(A)P(B\mid A)$. Đúng một trong hai: $P(A)+P(B)-2P(A\cap B)$.</li>
+          <li><b>Xung khắc vs Độc lập:</b> Xung khắc $\implies P(A\cap B)=0$. Độc lập $\iff P(A\cap B)=P(A)P(B)$. Hai biến cố $P>0$ xung khắc thì <b>không</b> độc lập.</li>
+          <li><b>Toàn phần &amp; Bayes:</b> $P(B)=\sum_i P(B\mid A_i)P(A_i)$; $P(A_k\mid B)=\frac{P(B\mid A_k)P(A_k)}{P(B)}$.</li>
+          <li><b>Hệ thống độc lập:</b> Nối tiếp: $\prod p_i$. Song song: $1-\prod(1-p_i)$.</li>
+        </ul>
+      </div>
+      <div class="table-wrap">
+        <table class="tbl compact">
+          <thead>
+            <tr><th>Phân phối</th><th>Dấu hiệu nhận biết</th><th>PMF / PDF</th><th>$E(X)$</th><th>$\text{Var}(X)$</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Bernoulli($p$)</b></td><td>1 phép thử có/không</td><td>$p^x(1-p)^{1-x},\ x\in\{0,1\}$</td><td>$p$</td><td>$p(1-p)$</td></tr>
+            <tr><td><b>Nhị thức Bin($n,p$)</b></td><td>Số thành công trong $n$ phép thử độc lập, có hoàn lại</td><td>$\binom{n}{k}p^k(1-p)^{n-k}$</td><td>$np$</td><td>$np(1-p)$</td></tr>
+            <tr><td><b>Siêu bội Hyper($M,K,N$)</b></td><td>Rút $N$ phần tử <b>không hoàn lại</b> từ lô $M$ có $K$ đặc biệt</td><td>$\dfrac{\binom{K}{k}\binom{M-K}{N-k}}{\binom{M}{N}}$</td><td>$N\dfrac{K}{M}$</td><td>$N\dfrac{K}{M}\left(1-\dfrac{K}{M}\right)\dfrac{M-N}{M-1}$</td></tr>
+            <tr><td><b>Poisson($\lambda$)</b></td><td>Số sự kiện trong khoảng thời gian/không gian cố định</td><td>$e^{-\lambda}\dfrac{\lambda^k}{k!}$</td><td>$\lambda$</td><td>$\lambda$</td></tr>
+            <tr><td><b>Đều U($a,b$)</b></td><td>Mọi điểm trong $[a,b]$ đồng khả năng</td><td>$\dfrac{1}{b-a}$ trên $[a,b]$</td><td>$\dfrac{a+b}{2}$</td><td>$\dfrac{(b-a)^2}{12}$</td></tr>
+            <tr><td><b>Chuẩn N($\mu,\sigma^2$)</b></td><td>Hình chuông đối xứng; CLT cho tổng/trung bình</td><td>Chuẩn hóa $Z=\dfrac{X-\mu}{\sigma}$</td><td>$\mu$</td><td>$\sigma^2$</td></tr>
+            <tr><td><b>Mũ Exp($\lambda$)</b></td><td>Thời gian chờ giữa sự kiện Poisson (không nhớ)</td><td>$\lambda e^{-\lambda x},\ x\ge 0$</td><td>$\dfrac{1}{\lambda}$</td><td>$\dfrac{1}{\lambda^2}$</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted"><b>Tổng &amp; tuyến tính:</b> $E(aX+bY+c)=aE(X)+bE(Y)+c$ (luôn đúng). $\text{Var}(aX+bY)=a^2\text{Var}(X)+b^2\text{Var}(Y)+2ab\,\text{Cov}(X,Y)$. Tổng 2 Poisson độc lập là $\text{Poisson}(\lambda_1+\lambda_2)$. $\text{Var}(\sum_{i=1}^n X_i)=n\sigma^2 \neq \text{Var}(nX)=n^2\sigma^2$.</p>
+    </section>
+
+    <section class="cs-section" id="kiem-dinh">
+      <h2>3. Giới hạn, Khoảng tin cậy &amp; Kiểm định giả thuyết (Tuần 7, 9–11)</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Giới hạn &amp; Khoảng tin cậy</h3>
+          <ul>
+            <li><b>Chebyshev:</b> $P(|X-\mu|\ge k\sigma)\le \frac{1}{k^2}$ (tương đương $P(|X-\mu|\ge c)\le \frac{\text{Var}(X)}{c^2}$).</li>
+            <li><b>CLT:</b> $\bar{X}_n \approx N(\mu, \sigma^2/n)$, $\hat{p}\approx N(p, p(1-p)/n)$.</li>
+            <li><b>z-CI (biết $\sigma$):</b> $\bar{x} \pm z_{\alpha/2}\frac{\sigma}{\sqrt{n}}$.</li>
+            <li><b>t-CI (chưa biết $\sigma$):</b> $\bar{x} \pm t_{\alpha/2,\,n-1}\frac{s}{\sqrt{n}}$.</li>
+            <li><b>CI tỷ lệ (Wald):</b> $\hat{p} \pm z_{\alpha/2}\sqrt{\frac{\hat{p}(1-\hat{p})}{n}}$ (suy biến khi $\hat{p}\in\{0,1\}$).</li>
+            <li><b>Cỡ mẫu:</b> $n = \left\lceil \left(\frac{z_{\alpha/2}\sigma}{E}\right)^2 \right\rceil$ hoặc $n = \left\lceil \frac{z_{\alpha/2}^2\,p^*(1-p^*)}{E^2} \right\rceil$ (bảo thủ: $p^*=0{,}5$).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Sai lầm, Lực kiểm định &amp; Bootstrap</h3>
+          <ul>
+            <li><b>Sai lầm I ($\alpha$):</b> Bác bỏ $H_0$ khi $H_0$ đúng (FP).</li>
+            <li><b>Sai lầm II ($\beta$):</b> Không bác bỏ $H_0$ khi $H_0$ sai (FN).</li>
+            <li><b>Lực kiểm định ($1-\beta$):</b> Xác suất bác bỏ $H_0$ khi $H_1$ đúng (chuẩn hóa theo $\mu_1$!).</li>
+            <li><b>Bootstrap:</b> Lấy lại mẫu cỡ $n$ <b>có hoàn lại</b> từ mẫu gốc (tâm $\hat{p}$ hoặc $\bar{x}$). $P(\text{1 điểm bị bỏ sót})=(1-1/n)^n\to e^{-1}\approx 0{,}368$.</li>
+            <li><b>Hoán vị (Permutation):</b> Trộn nhãn <b>không hoàn lại</b> dưới $H_0$.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="table-wrap" style="margin-top:.8rem">
+        <table class="tbl compact">
+          <thead>
+            <tr><th>Bài toán kiểm định</th><th>Thống kê kiểm định</th><th>Phân phối dưới $H_0$</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1 trung bình (biết $\sigma$)</td><td>$Z = \dfrac{\bar{x}-\mu_0}{\sigma/\sqrt{n}}$</td><td>$N(0,1)$</td></tr>
+            <tr><td>1 trung bình (chưa biết $\sigma$)</td><td>$T = \dfrac{\bar{x}-\mu_0}{s/\sqrt{n}}$</td><td>$t_{n-1}$</td></tr>
+            <tr><td>1 tỷ lệ $p=p_0$</td><td>$Z = \dfrac{\hat{p}-p_0}{\sqrt{p_0(1-p_0)/n}}$</td><td>$N(0,1)$ (dùng $p_0$ ở mẫu số!)</td></tr>
+            <tr><td>Ghép cặp trước–sau ($d_i=x_i-y_i$)</td><td>$T = \dfrac{\bar{d}-0}{s_d/\sqrt{n}}$</td><td>$t_{n-1}$</td></tr>
+            <tr><td>2 trung bình độc lập (Welch)</td><td>$T = \dfrac{\bar{x}_1-\bar{x}_2}{\sqrt{s_1^2/n_1 + s_2^2/n_2}}$</td><td>$t_{\text{df Welch}}$</td></tr>
+            <tr><td>$\chi^2$ phù hợp / độc lập ($O$: số đếm)</td><td>$\chi^2 = \sum \dfrac{(O-E)^2}{E}$</td><td>$\chi^2_{k-1}$ hoặc $\chi^2_{(r-1)(c-1)}$ ($E\ge 5$)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="cs-section" id="nhan-qua">
+      <h2>4. Nhân quả, Thiết kế, Đánh giá hồi quy &amp; Logistic (Tuần 12–15)</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Nhân quả &amp; Thiết kế (Tuần 12–13)</h3>
+          <ul>
+            <li><b>ATE / ATT / ATC:</b> $\text{ATE}=P(T=1)\text{ATT}+P(T=0)\text{ATC}$.</li>
+            <li><b>3 giả định:</b> (1) SUTVA (không spillover/phiên bản ẩn), (2) Ignorability (không nhiễu chưa đo), (3) Positivity ($0&lt;P(T=1\mid X)&lt;1$).</li>
+            <li><b>Blocking vs Cluster:</b> Block chia tầng rồi gán ngẫu nhiên trong tầng; Cluster gán ngẫu nhiên cả cụm.</li>
+            <li><b>Cohort vs Case–control:</b> Case–control chọn theo bệnh → không tính trực tiếp RD/RR, chỉ tính <b>OR bất biến</b>.</li>
+            <li>$RD=R_1-R_0$; $RR=R_1/R_0$; $OR=\frac{R_1/(1-R_1)}{R_0/(1-R_0)}$. Bệnh hiếm: $OR\approx RR$.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Đánh giá hồi quy &amp; Logistic (Tuần 14–15)</h3>
+          <ul>
+            <li>Kiểm định $\rho=0$: $t = r\sqrt{\frac{n-2}{1-r^2}}$, $df=n-2$.</li>
+            <li>$R^2 = 1 - \frac{\text{RSS}}{\text{TSS}}$; $R^2_{\text{adj}} = 1 - (1-R^2)\frac{n-1}{n-k-1}$.</li>
+            <li>$\text{RSE} = \sqrt{\frac{\text{RSS}}{n-k-1}}$ (đơn: $\sqrt{\frac{\text{RSS}}{n-2}}$).</li>
+            <li>$\text{VIF}_j = \frac{1}{1-R_j^2}$; $\text{RMSE} = \sqrt{\frac{1}{n}\sum(y_i-\hat{y}_i)^2}$.</li>
+            <li>Logistic: $\eta = \ln\frac{p}{1-p}=b_0+b_1x$, $p=\frac{1}{1+e^{-\eta}}$. Tăng $x$ 1 đơn vị nhân odds với $e^{b_1}$.</li>
+            <li>$P = \frac{TP}{TP+FP}$; $R = \frac{TP}{TP+FN}$; $F_1 = \frac{2PR}{P+R}$; Tổn thất = $c_{\text{FP}}FP + c_{\text{FN}}FN$.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs-section" id="tinh-tay">
+      <h2>5. Cẩm nang Tính tay Không Máy tính</h2>
+      <div class="card">
+        <ul>
+          <li><b>Được giữ dạng chính xác:</b> phân số tối giản, tổ hợp $\binom{n}{k}$, căn thức, $e^{\dots}$, $\ln(\dots)$, $\Phi(z)$. Khi cần so sánh/quyết định, phải biến đổi đến mức lập luận chặt chẽ.</li>
+          <li><b>Hằng số Chuẩn hay dùng:</b> $\Phi(0)=0{,}5$; $\Phi(1)\approx 0{,}8413$; $\Phi(1{,}645)\approx 0{,}95$; $\Phi(1{,}96)\approx 0{,}975$; $\Phi(2)\approx 0{,}9772$; $\Phi(2{,}576)\approx 0{,}995$; $\Phi(-z)=1-\Phi(z)$.</li>
+          <li><b>Mẹo dịch gốc tính phương sai/OLS:</b> đặt $u_i = x_i - c$ (chọn $c$ gần trung bình) → $\bar{x} = c + \bar{u}$, $\text{SSD}(x)=\text{SSD}(u)$.</li>
+          <li><b>Tự kiểm tra nhanh:</b> luôn kiểm $\sum (x_i - \bar{x}) = 0$ và $\sum e_i = 0$ (OLS có chặn).</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cs-section" id="python">
+      <h2>6. Cheat sheet Đọc mã Python Không cần chạy máy</h2>
+      <div class="table-wrap">
+        <table class="tbl compact">
+          <thead>
+            <tr><th>Thư viện / Hàm</th><th>Hành vi &amp; Bẫy dễ sai khi thi</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>df.shape</code> / <code>df.dtypes</code></td><td><code>(số hàng, số cột)</code>; chú ý kiểu lưu trữ khác kiểu thống kê.</td></tr>
+            <tr><td><code>df.loc[df.index.repeat(df["f"])]</code></td><td>Mở rộng bảng tần số thành dữ liệu cá nhân theo trọng số <code>f</code>.</td></tr>
+            <tr><td><code>pd.crosstab(y, yhat)</code></td><td>Hàng là nhãn thật <code>y</code>, cột là dự đoán <code>yhat</code>; kiểm tra kỹ chỉ số TP/FP/FN/TN.</td></tr>
+            <tr><td><code>np.std(x)</code> vs <code>df.std()</code></td><td><b>Bẫy!</b> NumPy mặc định <code>ddof=0</code> (chia $n$); pandas mặc định <code>ddof=1</code> (chia $n-1$).</td></tr>
+            <tr><td><code>np.ceil(x)</code></td><td>Làm tròn <b>lên</b> số nguyên (luôn dùng cho bài toán cỡ mẫu $n$).</td></tr>
+            <tr><td><code>rng.choice(x, size=n, replace=True)</code></td><td><code>replace=True</code> là bootstrap; <code>replace=False</code> là hoán vị / rút không hoàn lại.</td></tr>
+            <tr><td><code>binom.sf(k-1, n, p)</code></td><td><code>sf(t) = P(X &gt; t)</code> → biến rời rạc muốn $P(X \ge k)$ phải truyền <code>k-1</code>!</td></tr>
+            <tr><td><code>hypergeom.pmf(k, M, n, N)</code></td><td><b>Bẫy thứ tự!</b> <code>M</code>=tổng thể, <code>n</code>=số phần tử đặc biệt $K$, <code>N</code>=cỡ mẫu rút.</td></tr>
+            <tr><td><code>norm(loc, scale)</code></td><td><code>scale</code> là độ lệch chuẩn $\sigma$ (KHÔNG phải phương sai $\sigma^2$).</td></tr>
+            <tr><td><code>((pred==1) &amp; (y==0)).sum()</code></td><td>Số dương tính giả <b>FP</b> (đoán 1 nhưng thật 0). Ngược lại <code>(pred==0) &amp; (y==1)</code> là <b>FN</b>.</td></tr>
+            <tr><td><code>smf.ols("y ~ x * C(g)", data=df)</code></td><td><code>*</code> gồm cả hiệu ứng chính <code>x + C(g)</code> và tương tác <code>x:C(g)</code> (2 nhóm → 4 hệ số).</td></tr>
+            <tr><td><code>1 / (1 + np.exp(-eta))</code></td><td>Hàm sigmoid đổi log-odds <code>eta</code> thành xác suất $p$. (Thiếu dấu <code>-</code> là sai!)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="assets/katex/katex.min.js"></script>
+  <script src="assets/katex/auto-render.min.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
